@@ -1,0 +1,754 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Feature rollout",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/control": {
+      "get": {
+        "summary": "Read control projection",
+        "responses": {
+          "200": {
+            "description": "Projected service state"
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Domain conflict or key mismatch"
+          },
+          "429": {
+            "description": "Command limit"
+          },
+          "500": {
+            "description": "Internal service error"
+          }
+        }
+      }
+    },
+    "/v1/evaluation": {
+      "get": {
+        "summary": "Read evaluation projection",
+        "responses": {
+          "200": {
+            "description": "Projected service state"
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Domain conflict or key mismatch"
+          },
+          "429": {
+            "description": "Command limit"
+          },
+          "500": {
+            "description": "Internal service error"
+          }
+        }
+      }
+    },
+    "/v1/analytics": {
+      "get": {
+        "summary": "Read analytics projection",
+        "responses": {
+          "200": {
+            "description": "Projected service state"
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Domain conflict or key mismatch"
+          },
+          "429": {
+            "description": "Command limit"
+          },
+          "500": {
+            "description": "Internal service error"
+          }
+        }
+      }
+    },
+    "/v1/control/draft": {
+      "post": {
+        "operationId": "control_draft",
+        "summary": "Draft rollout",
+        "tags": [
+          "control"
+        ],
+        "x-minimum-role": "operator",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "flag": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "newCheckout"
+                  },
+                  "percent": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "30"
+                  },
+                  "author": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "Ari"
+                  },
+                  "alwaysOn": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "Sam"
+                  }
+                },
+                "required": [
+                  "flag",
+                  "percent",
+                  "author",
+                  "alwaysOn"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command committed locally. Related service projections may still be pending."
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Domain conflict or key mismatch"
+          },
+          "429": {
+            "description": "Command limit"
+          },
+          "500": {
+            "description": "Internal service error"
+          }
+        }
+      }
+    },
+    "/v1/control/publish": {
+      "post": {
+        "operationId": "control_publish",
+        "summary": "Approve and publish",
+        "tags": [
+          "control"
+        ],
+        "x-minimum-role": "admin",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "1"
+                  },
+                  "reviewer": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "Rae"
+                  }
+                },
+                "required": [
+                  "id",
+                  "reviewer"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command committed locally. Related service projections may still be pending."
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Domain conflict or key mismatch"
+          },
+          "429": {
+            "description": "Command limit"
+          },
+          "500": {
+            "description": "Internal service error"
+          }
+        }
+      }
+    },
+    "/v1/evaluation/evaluate": {
+      "post": {
+        "operationId": "evaluation_evaluate",
+        "summary": "Evaluate storefront",
+        "tags": [
+          "evaluation"
+        ],
+        "x-minimum-role": "operator",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "flag": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "newCheckout"
+                  },
+                  "user": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "Sam"
+                  },
+                  "request": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "visit1"
+                  }
+                },
+                "required": [
+                  "flag",
+                  "user",
+                  "request"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command committed locally. Related service projections may still be pending."
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Domain conflict or key mismatch"
+          },
+          "429": {
+            "description": "Command limit"
+          },
+          "500": {
+            "description": "Internal service error"
+          }
+        }
+      }
+    },
+    "/v1/control/rollback": {
+      "post": {
+        "operationId": "control_rollback",
+        "summary": "Restore old rules",
+        "tags": [
+          "control"
+        ],
+        "x-minimum-role": "admin",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "1"
+                  },
+                  "reviewer": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "Rae"
+                  }
+                },
+                "required": [
+                  "id",
+                  "reviewer"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command committed locally. Related service projections may still be pending."
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Domain conflict or key mismatch"
+          },
+          "429": {
+            "description": "Command limit"
+          },
+          "500": {
+            "description": "Internal service error"
+          }
+        }
+      }
+    },
+    "/v1/control/discard": {
+      "post": {
+        "operationId": "control_discard",
+        "summary": "Discard unpublished draft",
+        "tags": [
+          "control"
+        ],
+        "x-minimum-role": "operator",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "1"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command committed locally. Related service projections may still be pending."
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Domain conflict or key mismatch"
+          },
+          "429": {
+            "description": "Command limit"
+          },
+          "500": {
+            "description": "Internal service error"
+          }
+        }
+      }
+    },
+    "/v1/control/target": {
+      "post": {
+        "operationId": "control_target",
+        "summary": "Create targeted draft",
+        "tags": [
+          "control"
+        ],
+        "x-minimum-role": "operator",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "enum": [
+                      "staging",
+                      "production"
+                    ]
+                  },
+                  "flag": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "newCheckout"
+                  },
+                  "percent": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "10"
+                  },
+                  "author": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "Ari"
+                  },
+                  "alwaysOn": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "Sam"
+                  },
+                  "excluded": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "Lee"
+                  }
+                },
+                "required": [
+                  "environment",
+                  "flag",
+                  "percent",
+                  "author",
+                  "alwaysOn",
+                  "excluded"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command committed locally. Related service projections may still be pending."
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Domain conflict or key mismatch"
+          },
+          "429": {
+            "description": "Command limit"
+          },
+          "500": {
+            "description": "Internal service error"
+          }
+        }
+      }
+    },
+    "/v1/evaluation/preview": {
+      "post": {
+        "operationId": "evaluation_preview",
+        "summary": "Preview without exposure",
+        "tags": [
+          "evaluation"
+        ],
+        "x-minimum-role": "operator",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "enum": [
+                      "staging",
+                      "production"
+                    ]
+                  },
+                  "flag": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "newCheckout"
+                  },
+                  "user": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "Lee"
+                  }
+                },
+                "required": [
+                  "environment",
+                  "flag",
+                  "user"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command committed locally. Related service projections may still be pending."
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Domain conflict or key mismatch"
+          },
+          "429": {
+            "description": "Command limit"
+          },
+          "500": {
+            "description": "Internal service error"
+          }
+        }
+      }
+    },
+    "/v1/evaluation/decide": {
+      "post": {
+        "operationId": "evaluation_decide",
+        "summary": "Evaluate environment",
+        "tags": [
+          "evaluation"
+        ],
+        "x-minimum-role": "operator",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "enum": [
+                      "staging",
+                      "production"
+                    ]
+                  },
+                  "flag": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "newCheckout"
+                  },
+                  "user": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "Sam"
+                  },
+                  "request": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3000,
+                    "example": "visit2"
+                  }
+                },
+                "required": [
+                  "environment",
+                  "flag",
+                  "user",
+                  "request"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command committed locally. Related service projections may still be pending."
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Domain conflict or key mismatch"
+          },
+          "429": {
+            "description": "Command limit"
+          },
+          "500": {
+            "description": "Internal service error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "operator": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "operator": []
+    }
+  ]
+}

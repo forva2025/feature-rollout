@@ -1,0 +1,1 @@
+export const accent="#6f3b91",description="Review targeted releases, preview rules and track variant exposure.",metrics=[{"name":"Releases","path":"control.releases"},{"name":"Active rules","path":"evaluation.snapshots"},{"name":"Exposures","path":"analytics.exposures"}]
